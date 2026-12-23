@@ -6,7 +6,7 @@ export function formatPriceIDR(amount) {
   }).format(amount)
 }
 
-export function buildWhatsAppUrl(item, phone = '6281234567890') {
+export function buildWhatsAppUrl(item, phone = '628992568172') {
   const message = [
     'Halo, saya tertarik dengan item ini:',
     `Judul: ${item.title}`,

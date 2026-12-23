@@ -1,7 +1,11 @@
+const whatsappUrl = 'https://wa.me/628992568172'
+const instagramUrl = 'https://www.instagram.com/goodstufff.sm'
+const shopeeUrl = 'https://shopee.co.id/goodstuff.sm'
+
 const socials = [
-  { label: 'WhatsApp', href: 'https://wa.me/6281234567890' },
-  { label: 'Instagram', href: 'https://instagram.com/goodstuff.thrift' },
-  { label: 'Shopee', href: 'https://shopee.co.id/goodstuff.thrift' },
+  { label: 'WhatsApp', href: whatsappUrl },
+  { label: 'Instagram', href: instagramUrl },
+  { label: 'Shopee', href: shopeeUrl },
 ]
 
 function Footer() {
@@ -23,14 +27,14 @@ function Footer() {
         <nav aria-label="Tentang GOODSTUFF">
           <h2>GOODSTUFF</h2>
           <a href="#koleksi">Tentang Kami</a>
-          <a href="https://wa.me/6281234567890">Cara Order</a>
-          <a href="https://wa.me/6281234567890">Info Pengiriman</a>
+          <a href={whatsappUrl}>Cara Order</a>
+          <a href={whatsappUrl}>Info Pengiriman</a>
         </nav>
         <nav aria-label="Bantuan">
           <h2>Bantuan</h2>
-          <a href="https://wa.me/6281234567890">Kontak WhatsApp</a>
-          <a href="https://instagram.com/goodstuff.thrift">Instagram</a>
-          <a href="https://shopee.co.id/goodstuff.thrift">Shopee</a>
+          <a href={whatsappUrl}>Kontak WhatsApp</a>
+          <a href={instagramUrl}>Instagram</a>
+          <a href={shopeeUrl}>Shopee</a>
         </nav>
       </div>
     </footer>

@@ -1,36 +1,48 @@
-# GOODSTUFF
+# GOODSTUFF — Curated 1-of-1 Thrift & Preloved
 
-Curated 1-of-1 thrift and preloved catalog built with Vite and React.
+Katalog web minimalis dan *mobile-friendly* untuk *thrift store* **GOODSTUFF**, dirancang khusus untuk menampilkan koleksi barang *1-of-1* dengan alur pemesanan cepat via WhatsApp serta panel admin terintegrasi **Supabase** untuk manajemen stok secara *real-time*.
 
-## Local setup
+## Gambaran Proyek
 
-Create `.env.local` with the Supabase project URL and anon key:
+Proyek ini dibuat untuk menggantikan proses katalog manual (seperti *post* berulang di Instagram/chat) menjadi satu web katalog yang rapi, mudah diakses lewat HP, dan mudah dikelola oleh pemilik toko tanpa harus mengedit kode setiap kali ada barang baru atau terjual.
 
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-```
+## Fitur Utama
 
-Restart the Vite dev server after changing environment variables. The public catalog can use `public/data/drops.json` without Supabase; `/admin` requires Supabase Auth and the configured project.
+### Katalog Publik
+- **Tampilan Editorial Minimalis:** Fokus pada visual produk dengan layout bersih dan responsif di berbagai ukuran layar (desktop & mobile).
+- **Modal Detail Produk:** Menampilkan galeri foto, kategori, ukuran, *measurements* (cm), kondisi barang, catatan *defect* secara transparan, harga, serta status ketersediaan (`AVAILABLE` / `SOLD`).
+- **Checkout via WhatsApp:** Tombol pemesanan langsung mengarahkan pembeli ke WhatsApp dengan format pesan yang praktis untuk mempercepat transaksi.
 
-## Supabase admin setup
+### Panel Admin (`/admin`)
+- **Autentikasi Admin:** Dilindungi sistem login dan logout menggunakan **Supabase Auth**.
+- **Manajemen Produk:** Form tambah barang baru lengkap dengan input detail produk dan *upload* banyak foto sekaligus ke **Supabase Storage**.
+- **Kontrol Stok Cepat:** Ubah status barang (`AVAILABLE` ↔ `SOLD`) dan hapus item langsung dari daftar barang di halaman admin.
 
-Create the `drops` table with the schema documented in `src/services/dropsService.js`, enable RLS, and keep public catalog reads enabled if the catalog should be visible without login. To permit signed-in users to manage catalog rows, add authenticated insert, update, and delete policies:
+## Tech Stack
 
-```sql
-create policy "Authenticated users can insert drops" on public.drops
-  for insert to authenticated with check (true);
-create policy "Authenticated users can update drops" on public.drops
-  for update to authenticated using (true) with check (true);
-create policy "Authenticated users can delete drops" on public.drops
-  for delete to authenticated using (true);
-```
+- **Frontend:** React, Vite, JavaScript (ES Modules / JSX)
+- **Styling & Markup:** CSS, HTML
+- **Backend-as-a-Service:** Supabase
+  - **PostgreSQL Database:** Menyimpan data produk (`public.drops`)
+  - **Storage:** Menyimpan dan menyajikan foto produk (`thrift-images`)
+  - **Auth:** Proteksi akses halaman admin
+- **Keamanan Data:** Row Level Security (RLS) membatasi akses tulis hanya untuk admin yang terautentikasi, sementara katalog publik hanya memiliki akses baca.
 
-Create a public Storage bucket named `thrift-images` and allow authenticated users to upload into it:
+## Alur Kerja Aplikasi
 
-```sql
-create policy "Authenticated users can upload thrift images" on storage.objects
-  for insert to authenticated with check (bucket_id = 'thrift-images');
-```
+1. Pengunjung membuka halaman utama untuk melihat daftar *drop* barang terbaru.
+2. Pengunjung memilih produk untuk melihat detail, *measurements*, kondisi, dan catatan *defect* di dalam modal.
+3. Jika berminat, pengunjung menekan tombol pesan untuk melanjutkan transaksi ke WhatsApp.
+4. Admin masuk ke `/admin` untuk menambahkan stok baru, mengunggah foto, mengubah status menjadi `SOLD` setelah terjual, atau menghapus item.
 
-Create admin accounts in Supabase Auth and disable public sign-ups if only invited users should access the admin. Run `npm run dev` and open `/admin` to manage items.
+## Struktur Utama Proyek
+
+```text
+goodstuff/
+├── index.html                  # Kerangka HTML & metadata
+├── public/
+│   └── data/drops.json         # Fallback data katalog lokal
+└── src/
+    ├── components/             # Komponen UI (Navbar, CatalogGrid, ProductModal, AdminPage, dll.)
+    ├── lib/                    # Konfigurasi & inisialisasi Supabase client
+    └── services/               # Logika pengambilan data & upload foto (dropsService.js)

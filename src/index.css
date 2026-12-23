@@ -1,0 +1,45 @@
+:root {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #77746e;
+  background: #fbfaf8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+
+  --paper: #fbfaf8;
+  --ink: #24231f;
+  --muted: #89867f;
+  --border: #e9e6e0;
+  --border-strong: #b8b4ab;
+  --accent: #a45c42;
+
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+a {
+  font: inherit;
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--accent);
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TH-001",
+    "title": "Classic Boxy Tee",
+    "category": "Tees",
+    "size": "M",
+    "measurements": "Lebar dada 54 cm · Panjang 70 cm",
+    "condition": "Kondisi sangat baik",
+    "defectNote": "Tidak ada",
+    "price": 85000,
+    "status": "AVAILABLE",
+    "images": []
+  },
+  {
+    "id": "TH-002",
+    "title": "Utility Field Jacket",
+    "category": "Outer",
+    "size": "L",
+    "measurements": "Lebar dada 60 cm · Panjang 72 cm",
+    "condition": "Kondisi baik",
+    "defectNote": "Warna sedikit pudar di bagian kerah",
+    "price": 185000,
+    "status": "AVAILABLE",
+    "images": []
+  },
+  {
+    "id": "TH-003",
+    "title": "Relaxed Chino Pants",
+    "category": "Pants",
+    "size": "30",
+    "measurements": "Pinggang 76 cm · Panjang 98 cm",
+    "condition": "Kondisi sangat baik",
+    "defectNote": "Tidak ada",
+    "price": 125000,
+    "status": "AVAILABLE",
+    "images": []
+  },
+  {
+    "id": "TH-004",
+    "title": "Canvas Mini Tote",
+    "category": "Accessories",
+    "size": "One size",
+    "measurements": "Lebar 32 cm · Tinggi 36 cm",
+    "condition": "Kondisi baik",
+    "defectNote": "Ada noda kecil di sisi dalam",
+    "price": 65000,
+    "status": "AVAILABLE",
+    "images": []
+  },
+  {
+    "id": "TH-005",
+    "title": "Vintage Graphic Tee",
+    "category": "Tees",
+    "size": "S",
+    "measurements": "Lebar dada 49 cm · Panjang 66 cm",
+    "condition": "Kondisi baik",
+    "defectNote": "Cetakan sedikit retak, karakter vintage",
+    "price": 75000,
+    "status": "SOLD",
+    "images": []
+  },
+  {
+    "id": "TH-006",
+    "title": "Straight Denim Trousers",
+    "category": "Pants",
+    "size": "32",
+    "measurements": "Pinggang 81 cm · Panjang 101 cm",
+    "condition": "Kondisi sangat baik",
+    "defectNote": "Tidak ada",
+    "price": 145000,
+    "status": "AVAILABLE",
+    "images": []
+  },
+  {
+    "id": "TH-007",
+    "title": "Soft Knit Cardigan",
+    "category": "Outer",
+    "size": "M",
+    "measurements": "Lebar dada 52 cm · Panjang 64 cm",
+    "condition": "Kondisi baik",
+    "defectNote": "Benang sedikit tertarik di bagian manset",
+    "price": 135000,
+    "status": "AVAILABLE",
+    "images": []
+  },
+  {
+    "id": "TH-008",
+    "title": "Leather Belt",
+    "category": "Accessories",
+    "size": "M",
+    "measurements": "Panjang 96 cm · Lebar 3 cm",
+    "condition": "Kondisi baik",
+    "defectNote": "Patina pemakaian pada gesper",
+    "price": 55000,
+    "status": "AVAILABLE",
+    "images": []
+  }
+]

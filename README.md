@@ -1,48 +1,48 @@
 # GOODSTUFF — Curated 1-of-1 Thrift & Preloved
 
-Katalog web minimalis dan *mobile-friendly* untuk *thrift store* **GOODSTUFF**, dirancang khusus untuk menampilkan koleksi barang *1-of-1* dengan alur pemesanan cepat via WhatsApp serta panel admin terintegrasi **Supabase** untuk manajemen stok secara *real-time*.
+A minimalist, mobile-friendly web catalog for **GOODSTUFF**, designed to showcase curated 1-of-1 thrift and preloved pieces with fast WhatsApp ordering and an integrated **Supabase** admin panel for real-time inventory management.
 
-## Gambaran Proyek
+## Overview
 
-Proyek ini dibuat untuk menggantikan proses katalog manual (seperti *post* berulang di Instagram/chat) menjadi satu web katalog yang rapi, mudah diakses lewat HP, dan mudah dikelola oleh pemilik toko tanpa harus mengedit kode setiap kali ada barang baru atau terjual.
+This project replaces manual social-media catalog posts and chat lists with a clean, responsive web storefront. Customers can browse items effortlessly on mobile, while store owners can manage drops, upload product photos, and update stock status without touching any code.
 
-## Fitur Utama
+## Key Features
 
-### Katalog Publik
-- **Tampilan Editorial Minimalis:** Fokus pada visual produk dengan layout bersih dan responsif di berbagai ukuran layar (desktop & mobile).
-- **Modal Detail Produk:** Menampilkan galeri foto, kategori, ukuran, *measurements* (cm), kondisi barang, catatan *defect* secara transparan, harga, serta status ketersediaan (`AVAILABLE` / `SOLD`).
-- **Checkout via WhatsApp:** Tombol pemesanan langsung mengarahkan pembeli ke WhatsApp dengan format pesan yang praktis untuk mempercepat transaksi.
+### Public Catalog
+- **Minimalist Editorial Layout:** Product-first, responsive design built for both desktop and mobile screens.
+- **Product Detail Modal:** Displays image galleries, category, size, measurements (cm), condition, transparent defect notes, pricing, and availability status (`AVAILABLE` / `SOLD`).
+- **Quick WhatsApp Checkout:** Direct order button that opens WhatsApp with a pre-formatted message to speed up transactions.
 
-### Panel Admin (`/admin`)
-- **Autentikasi Admin:** Dilindungi sistem login dan logout menggunakan **Supabase Auth**.
-- **Manajemen Produk:** Form tambah barang baru lengkap dengan input detail produk dan *upload* banyak foto sekaligus ke **Supabase Storage**.
-- **Kontrol Stok Cepat:** Ubah status barang (`AVAILABLE` ↔ `SOLD`) dan hapus item langsung dari daftar barang di halaman admin.
+### Admin Panel (`/admin`)
+- **Authentication:** Protected login and logout powered by **Supabase Auth**.
+- **Inventory Management:** Add new drops with full product details and multi-image uploads directly to **Supabase Storage**.
+- **Fast Stock Control:** Toggle item status (`AVAILABLE` ↔ `SOLD`) and remove items directly from the dashboard.
 
 ## Tech Stack
 
 - **Frontend:** React, Vite, JavaScript (ES Modules / JSX)
 - **Styling & Markup:** CSS, HTML
 - **Backend-as-a-Service:** Supabase
-  - **PostgreSQL Database:** Menyimpan data produk (`public.drops`)
-  - **Storage:** Menyimpan dan menyajikan foto produk (`thrift-images`)
-  - **Auth:** Proteksi akses halaman admin
-- **Keamanan Data:** Row Level Security (RLS) membatasi akses tulis hanya untuk admin yang terautentikasi, sementara katalog publik hanya memiliki akses baca.
+  - **PostgreSQL Database:** Stores product listings (`public.drops`)
+  - **Storage:** Hosts product images (`thrift-images`)
+  - **Auth:** Secures admin access
+- **Security:** Row Level Security (RLS) restricts write operations to authenticated admins while allowing public read access to the catalog.
 
-## Alur Kerja Aplikasi
+## Application Flow
 
-1. Pengunjung membuka halaman utama untuk melihat daftar *drop* barang terbaru.
-2. Pengunjung memilih produk untuk melihat detail, *measurements*, kondisi, dan catatan *defect* di dalam modal.
-3. Jika berminat, pengunjung menekan tombol pesan untuk melanjutkan transaksi ke WhatsApp.
-4. Admin masuk ke `/admin` untuk menambahkan stok baru, mengunggah foto, mengubah status menjadi `SOLD` setelah terjual, atau menghapus item.
+1. Visitors open the storefront to browse the latest 1-of-1 drops.
+2. Selecting an item opens a detail modal with full measurements, condition, and defect notes.
+3. Interested buyers click the order button to continue checkout via WhatsApp.
+4. Admins sign in at `/admin` to publish new items, upload photos, mark items as `SOLD`, or delete listings.
 
-## Struktur Utama Proyek
+## Project Structure
 
 ```text
 goodstuff/
-├── index.html                  # Kerangka HTML & metadata
+├── index.html                  # HTML entry point & metadata
 ├── public/
-│   └── data/drops.json         # Fallback data katalog lokal
+│   └── data/drops.json         # Local fallback catalog data
 └── src/
-    ├── components/             # Komponen UI (Navbar, CatalogGrid, ProductModal, AdminPage, dll.)
-    ├── lib/                    # Konfigurasi & inisialisasi Supabase client
-    └── services/               # Logika pengambilan data & upload foto (dropsService.js)
+    ├── components/             # UI components (Navbar, CatalogGrid, ProductModal, AdminPage, etc.)
+    ├── lib/                    # Supabase client initialization
+    └── services/               # Data fetching & image upload logic (dropsService.js)
